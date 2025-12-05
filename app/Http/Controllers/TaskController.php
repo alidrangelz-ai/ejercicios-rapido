@@ -21,15 +21,21 @@ class TaskController extends Controller
     public function create()
     {
         //
+
+        
     }
 
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-    {
-        //
-    }
+    public function store(Request $request) {
+        $validated = $request->validate([
+            'title' => 'required|max:100',
+            'description' => 'required'
+        ]);
+        Task::create($validated);
+        return redirect('/tasks');
+    }  
 
     /**
      * Display the specified resource.
