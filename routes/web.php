@@ -9,3 +9,4 @@ Route::prefix('products')->group(function () {
 Route::get('/', function () {
     return view('welcome');
 });
+Route::apiResource('tasks', TaskController::class);
